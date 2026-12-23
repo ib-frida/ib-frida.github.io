@@ -1,18 +1,18 @@
-/* Minimal: white, near-black and one muted blue. Blue marks actions and data; hairlines separate everything else. Dark mode follows the visitor's setting. */
+/* Minimal: #f9f9fa, soft black and one blue (#0987c2). --primary is that blue slightly darker, so text and button labels stay readable. Dark mode follows the visitor's setting. */
 :root{
   color-scheme:light dark;
-  --bg:#ffffff;--surface:#ffffff;--card:#ffffff;--fg:#1c1f24;--muted-fg:#5d6269;--border:#e5e7ea;--control:#838990;
-  --primary:#3d5a80;--on-primary:#ffffff;--primary-hover:#2c4462;--focus:#3d5a80;
-  --bar:#7b94b0;--chart-hit:#3d5a80;
+  --bg:#f9f9fa;--surface:#f9f9fa;--card:#ffffff;--fg:#2b2f36;--muted-fg:#61666e;--border:#e3e5e8;--control:#83888f;
+  --primary:#0878ad;--on-primary:#ffffff;--primary-hover:#0b4a6b;--focus:#0987c2;
+  --bar:#0987c2;--chart-hit:#0b4a6b;
   --font-size-base:16px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;
   --radius-sm:2px;--radius-md:4px;
   --font-display:"Montserrat","Segoe UI",system-ui,sans-serif;--font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#131518;--surface:#131518;--card:#131518;--fg:#eceef0;--muted-fg:#a4a9b0;--border:#2b2f34;--control:#7a8087;
-    --primary:#a5b9d1;--on-primary:#131518;--primary-hover:#bfcee0;--focus:#a5b9d1;
-    --bar:#587291;--chart-hit:#b4c6db;
+    --bg:#202329;--surface:#202329;--card:#272b32;--fg:#eceef0;--muted-fg:#b0b5bc;--border:#3a3f47;--control:#8a9098;
+    --primary:#5cbbe8;--on-primary:#202329;--primary-hover:#8fd2f2;--focus:#5cbbe8;
+    --bar:#0987c2;--chart-hit:#a3dbf6;
   }
 }
 *{box-sizing:border-box;min-width:0}
@@ -93,8 +93,8 @@ header .cv:hover{border-color:var(--primary)}
 .card .bars li{margin-bottom:10px;font-size:15px}
 .card .bars i{height:16px;margin-top:3px}
 .plot svg{display:block;width:100%;height:auto;overflow:visible;font:14px var(--font-body);fill:var(--muted-fg)}
-.plot .dots{fill:var(--bar);stroke:var(--bg)}
-.plot .hits{fill:var(--chart-hit);stroke:var(--bg)}
+.plot .dots{fill:var(--bar);stroke:var(--card)}
+.plot .hits{fill:var(--chart-hit);stroke:var(--card)}
 .plot .line{stroke:var(--control);stroke-dasharray:5 4;fill:none}
 .plot .axis{stroke:var(--control);fill:none}
 .plot .label{fill:var(--fg);font-weight:600}
