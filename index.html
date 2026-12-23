@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://fridaibarra.me/img/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Frida Ibarra, data scientist for social programmes. Bar chart: a published score leaves out 43.3% of poor people in Mexico; adding household size cuts that to 35.0%.">
+<meta property="og:image:alt" content="Frida Ibarra, data scientist and research analyst for social programmes. MSc dissertation chart: 78.5% of UK micro firms using or considering AI report no AI-specific cyber practices, against 34.3% of large firms.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23030213'/%3E%3Cpath d='M8 8h16v4H8zM8 14h13v4H8zM8 20h8v4H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,6 +76,8 @@ h1{font-size:clamp(50px,8.4vw,92px);letter-spacing:-.02em;line-height:1}
 .feature{background:var(--ink);color:#fff}
 .feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
 .feature p{color:#d3d3df;margin-top:18px}
+.feature .kicker{margin:0 0 12px;color:var(--sky);font-weight:600}
+.feature .catch{font-size:15px;color:#b4b4c4}
 .feature .actions{margin-top:28px}
 .feature .btn{background:#fff;color:var(--ink);border-color:#fff;box-shadow:none}
 .feature .ghost{background:none;color:#fff;border-color:#8d8d9c}
@@ -205,22 +207,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <section class="feature" id="projects">
     <div class="wrap">
       <div>
-        <h2>One extra question helps more than machine learning in targeting poverty</h2>
-        <p>Who would a programme miss if it chose households in Mexico with a public six-question score built for market research? I trained new rules on the 2022 national income survey, froze them, and tested each one once on 2024.</p>
-        <p>Asking about household size cuts the share of poor people left out to 35.0%. Machine learning on the original questions barely moves it.</p>
-        <p>The catch: this is a simulation, and the new rule misses more poor people in homes of one or two (67%, up from 15%). I suggest checking small homes and keeping an appeals route.</p>
-        <div class="actions"><a class="btn" href="https://github.com/ib-frida/Poverty-Targeting-Mexico/blob/main/Report.md"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the poverty report</a>
-          <a class="btn ghost" href="https://github.com/ib-frida/Poverty-Targeting-Mexico"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the code</a></div>
+        <p class="kicker">MSc dissertation, University of Essex, 2026</p>
+        <h2>Most of the smallest UK firms turning to AI report no AI-specific security</h2>
+        <p>How do small firms combine AI with cyber security? During a placement at the Institute for Analytics and Data Science, I studied two official UK datasets.</p>
+        <p>Among micro firms using or considering AI, 78.5% report no AI-specific cyber practices (95% interval: 73.3 to 83.0). I chose the interval method by simulation and corrected 30 comparisons for multiple testing.</p>
+        <p>Smaller firms are closer to large ones on technical controls than on governance and training, so support should cover policies and training as well as tools.</p>
+        <p class="catch">The data are published totals, so they cannot show firm-level links or causes.</p>
+        <div class="actions"><a class="btn" href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities#readme"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the dissertation summary</a>
+          <a class="btn ghost" href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities/tree/main/analysis"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the code</a></div>
       </div>
       <figure class="bars">
-        <figcaption>Poor people left out, by scoring rule</figcaption>
+        <figcaption>Firms using or considering AI that report no AI-specific cyber practices</figcaption>
         <ul>
-          <li><div><span>Published score</span><b>43.3%</b></div><i style="width:86.6%"></i></li>
-          <li><div><span>Refitted, same questions</span><b>41.8%</b></div><i style="width:83.6%"></i></li>
-          <li><div><span>Machine learning, same questions</span><b>41.6%</b></div><i style="width:83.2%"></i></li>
-          <li class="hit"><div><span>Refitted, plus household size</span><b>35.0%</b></div><i style="width:70%"></i></li>
+          <li class="hit"><div><span>Micro (1 to 9 staff)</span><b>78.5%</b></div><i style="width:78.5%"></i></li>
+          <li><div><span>Small (10 to 49)</span><b>72.7%</b></div><i style="width:72.7%"></i></li>
+          <li><div><span>Medium (50 to 249)</span><b>54.4%</b></div><i style="width:54.4%"></i></li>
+          <li><div><span>Large (250 or more)</span><b>34.3%</b></div><i style="width:34.3%"></i></li>
         </ul>
-        <small>Bars start at zero; full width is 50%. Source: my analysis of INEGI's ENIGH 2024.</small>
+        <small>Bars run from 0 to 100%. Source: my analysis of DSIT's Cyber Security Breaches Survey 2025/26.</small>
       </figure>
     </div>
   </section>
@@ -231,6 +235,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <p class="lede">Each one states its question, method and limits.</p>
       <div class="grid">
         <article class="card">
+          <img src="img/1_poverty_targeting.webp" width="960" height="540" loading="lazy" alt="Bar chart of poor people left out by scoring rule in Mexico. The published score leaves out 43.3%; adding household size cuts that to 35.0%.">
+          <div>
+            <h3>One extra question helps more than machine learning in targeting poverty</h3>
+            <p>A public score leaves out 43.3% of poor people in Mexico. Adding household size and refitting cuts that to 35.0%, tested once on 2024 data.</p>
+            <p class="limit">A simulation. The new rule misses more poor people in homes of one or two: 67%, up from 15%.</p>
+            <p class="tags">Python, household survey data, machine learning</p>
+            <div class="go"><a class="read" href="https://github.com/ib-frida/Poverty-Targeting-Mexico/blob/main/Report.md" aria-label="Read the report: poverty targeting"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the report</a><a class="code" href="https://github.com/ib-frida/Poverty-Targeting-Mexico" aria-label="See the poverty targeting code"><svg class="i" aria-hidden="true"><use href="#github"/></svg>Code</a></div>
+          </div>
+        </article>
+        <article class="card">
           <img src="img/2_findex_gender_gap.webp" width="960" height="540" loading="lazy" alt="Scatter plot of predicted against real gender gaps in account ownership for 91 economies. The models understate the largest gaps, such as Algeria's.">
           <div>
             <h3>Can other countries' data predict the gender gap in account ownership?</h3>
@@ -238,16 +252,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
             <p class="limit">Useful for a first estimate. It should not replace a survey.</p>
             <p class="tags">Python, machine learning, model validation</p>
             <div class="go"><a class="read" href="https://github.com/ib-frida/Findex-Gender-Gap/blob/main/Report.md" aria-label="Read the report: account ownership"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the report</a><a class="code" href="https://github.com/ib-frida/Findex-Gender-Gap" aria-label="See the account ownership code"><svg class="i" aria-hidden="true"><use href="#github"/></svg>Code</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="img/3_uk_sme_ai_cyber.webp" width="960" height="540" loading="lazy" alt="Bar chart of UK firms using or considering AI that report no AI-specific cyber practices: micro 78.5%, small 72.7%, medium 54.4%, large 34.3%.">
-          <div>
-            <h3>How UK small firms combine AI and cyber security</h3>
-            <p>My MSc dissertation. Among micro firms using or considering AI, 78.5% report no AI-specific cyber practices. I chose the interval method by simulation and corrected for multiple testing.</p>
-            <p class="limit">Based on published totals, so it cannot show firm-level links or causes.</p>
-            <p class="tags">Python, official statistics, Monte Carlo simulation</p>
-            <div class="go"><a class="read" href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities#readme" aria-label="Read the summary: MSc dissertation"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the summary</a><a class="code" href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities" aria-label="See the dissertation code"><svg class="i" aria-hidden="true"><use href="#github"/></svg>Code</a></div>
           </div>
         </article>
         <article class="card">
