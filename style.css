@@ -3,8 +3,8 @@
   color-scheme:light dark;
   --bg:#ffffff;--surface:#f6f6f6;--card:#ffffff;--fg:#111111;--muted-fg:#5c5c5c;--border:#e2e2e2;--control:#808080;
   --primary:#0f766e;--on-primary:#ffffff;--primary-hover:#115e59;--focus:#0f766e;
-  --band:#111111;--band-fg:#ffffff;--band-muted:#c4c4c4;--band-bar:#6e6e6e;--band-hit:#2dd4bf;
-  --bar:#8f8f8f;
+  --band:#111111;--band-fg:#ffffff;--band-muted:#c4c4c4;--band-bar:#1f857b;--band-hit:#5eead4;
+  --chart-bg:#e0f6f2;--bar:#25968b;--chart-hit:#0a4a45;
   --font-size-base:16px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;
   --radius-sm:2px;--radius-md:4px;
   --font-display:"Montserrat","Segoe UI",system-ui,sans-serif;--font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
@@ -13,7 +13,7 @@
   :root{
     --bg:#0f0f0f;--surface:#171717;--card:#1e1e1e;--fg:#f2f2f2;--muted-fg:#ababab;--border:#303030;--control:#7c7c7c;
     --primary:#2dd4bf;--on-primary:#0f0f0f;--primary-hover:#5eead4;--focus:#2dd4bf;
-    --band:#1e1e1e;--band-fg:#f2f2f2;--band-bar:#757575;--bar:#757575;
+    --band:#1e1e1e;--band-fg:#f2f2f2;--chart-bg:#102b28;--bar:#23938a;--chart-hit:#5eead4;
   }
 }
 *{box-sizing:border-box;min-width:0}
@@ -75,7 +75,7 @@ header .cv:hover{border-color:var(--primary)}
 .bars li div em{font-style:normal;font-weight:400;color:var(--muted-fg)}
 .bars i{display:block;height:24px;margin-top:6px;background:var(--bar)}
 .bars .hit div{font-weight:600}
-.bars .hit i{background:var(--primary)}
+.bars .hit i{background:var(--chart-hit)}
 .bars small{display:block;font-size:14px;color:var(--muted-fg)}
 
 .feature{background:var(--band);color:var(--band-fg)}
@@ -95,15 +95,15 @@ header .cv:hover{border-color:var(--primary)}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px;transition:border-color .15s}
-.card figure{padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--border)}
+.card figure{margin:-28px -28px 24px;padding:28px;background:var(--chart-bg);border-radius:3px 3px 0 0}
 .card .bars figcaption,.card .plot figcaption{font-size:15px;font-weight:600;margin-bottom:14px}
 .card .bars li{margin-bottom:10px;font-size:15px}
 .card .bars i{height:16px;margin-top:3px}
 .plot svg{display:block;width:100%;height:auto;overflow:visible;font:14px var(--font-body);fill:var(--muted-fg)}
-.plot .dots{fill:var(--bar);stroke:var(--card)}
-.plot .hits{fill:var(--primary);stroke:var(--card)}
+.plot .dots{fill:var(--bar);stroke:var(--chart-bg)}
+.plot .hits{fill:var(--chart-hit);stroke:var(--chart-bg)}
 .plot .line{stroke:var(--control);stroke-dasharray:5 4;fill:none}
-.plot .axis{stroke:var(--border);fill:none}
+.plot .axis{stroke:var(--control);fill:none}
 .plot .label{fill:var(--fg);font-weight:600}
 .card p,.row p{margin-top:10px}
 .limit{color:var(--muted-fg);font-size:15px}
@@ -154,7 +154,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .article .kicker{margin:0 0 14px;color:var(--primary);font-weight:600;font-size:16px}
 .article>ul{padding-left:22px;list-style:disc}
 .article>ul li{margin-bottom:10px}
-.article figure{margin-top:36px;padding-block:28px;border-block:1px solid var(--border)}
+.article figure{margin-top:36px;padding:28px;background:var(--chart-bg);border-radius:var(--radius-md)}
 .article .actions{margin-top:36px}
 
 @media(max-width:860px){
@@ -174,6 +174,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .split li{padding-block:14px}
   .hero{padding-block:36px 32px}
   .card{padding:20px}
+  .card figure{margin:-20px -20px 20px;padding:20px}
+  .article figure{padding:20px}
+  .article .bars b{white-space:nowrap;text-align:right}
+  .article .bars em{display:block;font-size:14px;line-height:1.3}
   .row{padding-block:20px}
   .next{margin-top:32px;text-align:center}
   .facts dd{font-size:27px}
