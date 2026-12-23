@@ -137,8 +137,8 @@ header .cv:hover{border-color:var(--primary)}
 
 .job{display:grid;grid-template-columns:220px 1fr;gap:8px 40px;padding-block:28px;border-top:1px solid var(--border)}
 .jobs{margin-top:36px}
-.job ul{margin-top:10px;padding-left:20px;list-style:disc}
-.job li{margin-bottom:6px;max-width:72ch}
+.job span{display:block}
+.job div p+p{margin-top:8px;max-width:72ch}
 
 .contact{text-align:center}
 .contact .lede{margin:14px auto 28px}
@@ -163,9 +163,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 }
 @media(max-width:640px){
   header .wrap{flex-wrap:wrap;gap:0 20px;padding-block:6px}
-  nav{order:1;width:100%;justify-content:space-between;gap:12px;font-size:15px}
-  html{scroll-padding-top:104px}
-  section{padding-block:44px}
+  nav{order:1;width:100%;justify-content:space-between;gap:8px;font-size:14px}
+  nav a{padding-block:11px}
+  html{scroll-padding-top:106px}
+  section{padding-block:36px}
+  .jobs,.split ul{margin-top:20px}
+  .job{padding-block:18px}
+  .job span{display:inline}
+  .job span::before{content:", "}
+  .split li{padding-block:14px}
   .hero{padding-block:36px 32px}
   .card{padding:20px}
   .row{padding-block:20px}
@@ -174,5 +180,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .plot svg{font-size:20px;margin-top:22px}
   .btn{width:100%}
 }
+@media(max-width:350px){nav a[href$="#about"]{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{header{position:static}}
