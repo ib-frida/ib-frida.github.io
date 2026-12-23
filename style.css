@@ -1,19 +1,19 @@
-/* Minimal: white, near-black and greys, with teal as the only accent. Dark mode follows the visitor's setting. */
+/* Burgundy and powder blue on white. In charts, blue is the ordinary value and burgundy the key one. Dark mode follows the visitor's setting. */
 :root{
   color-scheme:light dark;
-  --bg:#ffffff;--surface:#f6f6f6;--card:#ffffff;--fg:#111111;--muted-fg:#5c5c5c;--border:#e2e2e2;--control:#808080;
-  --primary:#0f766e;--on-primary:#ffffff;--primary-hover:#115e59;--focus:#0f766e;
-  --band:#111111;--band-fg:#ffffff;--band-muted:#c4c4c4;--band-bar:#1f857b;--band-hit:#5eead4;
-  --chart-bg:#e0f6f2;--bar:#25968b;--chart-hit:#0a4a45;
+  --bg:#ffffff;--surface:#f3f7fb;--card:#ffffff;--fg:#1f1216;--muted-fg:#63545a;--border:#e3dfe2;--control:#8a7a80;
+  --primary:#7a1f3d;--on-primary:#ffffff;--primary-hover:#5c142c;--focus:#7a1f3d;
+  --band:#4a1023;--band-fg:#ffffff;--band-muted:#e6cdd5;--band-bar:#b5677f;--band-hit:#bcdcf5;
+  --chart-bg:#e3eef8;--bar:#5a86b0;--chart-hit:#7a1f3d;
   --font-size-base:16px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;
   --radius-sm:2px;--radius-md:4px;
   --font-display:"Montserrat","Segoe UI",system-ui,sans-serif;--font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#0f0f0f;--surface:#171717;--card:#1e1e1e;--fg:#f2f2f2;--muted-fg:#ababab;--border:#303030;--control:#7c7c7c;
-    --primary:#2dd4bf;--on-primary:#0f0f0f;--primary-hover:#5eead4;--focus:#2dd4bf;
-    --band:#1e1e1e;--band-fg:#f2f2f2;--chart-bg:#102b28;--bar:#23938a;--chart-hit:#5eead4;
+    --bg:#150e11;--surface:#1c1317;--card:#241a1f;--fg:#f6eef0;--muted-fg:#bba9af;--border:#3a2c32;--control:#8d7a81;
+    --primary:#f2a9ba;--on-primary:#2a0a15;--primary-hover:#f8c6d1;--focus:#f2a9ba;
+    --band:#42101f;--band-fg:#f9f1f3;--chart-bg:#1b2a38;--bar:#5a8ab6;--chart-hit:#f2a9ba;
   }
 }
 *{box-sizing:border-box;min-width:0}
