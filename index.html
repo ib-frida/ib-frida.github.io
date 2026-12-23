@@ -30,17 +30,23 @@ h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.02em}
 h3{font-size:20px;line-height:1.3}
 ul{padding:0;list-style:none}
 a{color:var(--blue);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1152px;margin:auto;padding-inline:20px}
 section{padding-block:clamp(56px,8vw,96px)}
 .soft{background:var(--soft)}
 .muted,.lede{color:var(--muted)}
 .lede{font-size:18px;max-width:62ch;margin-top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
-.btn:hover{background:#25243a}
-.btn.alt{background:#fff;color:var(--ink);border-color:#b9b9c6}
-.btn.alt:hover{border-color:var(--ink)}
+.i{width:20px;height:20px;flex:none;fill:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border:1px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-weight:600;line-height:1.3;text-decoration:none;cursor:pointer;box-shadow:0 6px 16px rgb(27 104 196/.28);transition:background-color .2s,border-color .2s,box-shadow .2s}
+.btn:hover{background:#14529c;border-color:#14529c;box-shadow:0 8px 22px rgb(27 104 196/.38)}
+.btn:active{box-shadow:none}
+.btn.alt{background:#fff;color:var(--ink);border-color:#8d8d9c;box-shadow:none}
+.btn.alt:hover{border-color:var(--blue);color:var(--blue)}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+.social a,.social button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:96px;padding:12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;line-height:1.3;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+.social .i{width:28px;height:28px}
+.social a:hover,.social button:hover{background:#e8f0fb;color:var(--blue)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 
 header{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid var(--line)}
@@ -50,15 +56,15 @@ header a:hover{color:var(--blue)}
 .name{font-size:20px;font-weight:500;white-space:nowrap}
 nav{display:flex;gap:28px}
 nav a{padding-block:10px}
-.cv{font-weight:600;white-space:nowrap;padding-block:10px}
+nav a[aria-current]{color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+header .cv{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid #8d8d9c;border-radius:8px;font-weight:600;white-space:nowrap;transition:border-color .2s}
+header .cv:hover{border-color:var(--blue)}
 
 .hero{text-align:center;padding-block:clamp(56px,9vw,112px) clamp(48px,6vw,72px)}
 h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.035em}
 .role{font-size:clamp(20px,2.6vw,26px);color:var(--muted);margin-top:14px}
 .hero .lede{font-size:clamp(18px,2vw,20px);margin:24px auto 30px;color:var(--ink)}
 .hero .actions{justify-content:center}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:22px}
-.links a{padding-block:10px}
 
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-block:32px 56px;gap:28px}
 .facts div{display:flex;flex-direction:column}
@@ -69,7 +75,8 @@ h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.035em}
 .feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
 .feature p{color:#d3d3df;margin-top:18px}
 .feature .actions{margin-top:28px}
-.feature .btn{background:#fff;color:var(--ink);border-color:#fff}
+.feature .btn{background:#fff;color:var(--ink);border-color:#fff;box-shadow:none}
+.feature .btn:hover{background:var(--sky);border-color:var(--sky)}
 .feature a:focus-visible{outline-color:var(--sky)}
 .bars{margin:0}
 .bars figcaption{font-size:18px;font-weight:500;margin-bottom:22px}
@@ -82,14 +89,17 @@ h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.035em}
 .bars small{font-size:14px;color:#b4b4c4}
 
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:40px}
-.card{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card{position:relative;transition:border-color .2s,box-shadow .2s;grid-column:span 2;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .card:nth-child(-n+2){grid-column:span 3}
 .card img{width:100%;border-bottom:1px solid var(--line)}
 .card>div{display:flex;flex-direction:column;flex:1;padding:22px}
 .card p{margin-top:10px}
 .card .limit{color:var(--muted);font-size:15px}
 .card .tags{color:var(--muted);font-size:14px;margin-bottom:12px}
-.card a{margin-top:auto;padding-block:10px;font-weight:600}
+.card:hover{border-color:var(--blue);box-shadow:0 8px 24px rgb(3 2 19/.1)}
+.card a{display:inline-flex;align-items:center;align-self:start;gap:8px;min-height:44px;margin-top:auto;padding:8px 16px;border:1px solid #8d8d9c;border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.card a::after{content:"";position:absolute;inset:0}
+.card:hover a{background:var(--blue);border-color:var(--blue);color:#fff}
 
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px)}
 .about p{margin-top:18px;max-width:62ch}
@@ -108,7 +118,7 @@ h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.035em}
 .contact{text-align:center}
 .contact .lede{margin:14px auto 28px}
 .contact .actions{justify-content:center}
-.mail{margin-top:20px;overflow-wrap:anywhere}
+.mail{margin-top:20px;overflow-wrap:anywhere;user-select:all}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 
@@ -129,11 +139,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .facts dd{font-size:26px}
   .btn{width:100%}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{header{position:static}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm1.5 8.5v10h3.2v-10zM6.1 4.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM9.8 9.5v10H13v-5.2c0-1.4.6-2.2 1.8-2.2 1.100 0 1.600.8 1.600 2.200v5.200h3.200v-6c0-2.700-1.500-4.200-3.600-4.200-1.400 0-2.400.6-3 1.500V9.500z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M3 4h18a2 2 0 0 1 2 1.600L12 12.800 1 5.600A2 2 0 0 1 3 4zM1 8l11 7.200L23 8v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M10.500 3h3v9.200l3.400-3.400 2.100 2.100-7 7-7-7 2.100-2.100 3.400 3.400zM3 19h18v3H3z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm.5 2.500v10h10v-10zM2 7h3v12h12v3H4a2 2 0 0 1-2-2z"/></symbol>
+</svg>
 <header>
   <div class="wrap">
     <a class="name" href="#top">Frida Ibarra</a>
@@ -143,7 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="cv" href="Frida-Ibarra-CV.pdf">CV (PDF)</a>
+    <a class="cv" href="Frida-Ibarra-CV.pdf"><svg class="i" aria-hidden="true"><use href="#download"/></svg>CV</a>
   </div>
 </header>
 
@@ -154,12 +171,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <p class="role">Data scientist for social programmes</p>
       <p class="lede">I use survey data, statistics and machine learning to show programmes who they reach and who they miss.</p>
       <div class="actions">
-        <a class="btn" href="mailto:ifrida117%2Bwork@gmail.com">Email me about a role</a>
-        <a class="btn alt" href="Frida-Ibarra-CV.pdf" download>Download my CV</a>
+        <a class="btn" href="mailto:ifrida117%2Bwork@gmail.com"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Email me about a role</a>
+        <a class="btn alt" href="Frida-Ibarra-CV.pdf" download><svg class="i" aria-hidden="true"><use href="#download"/></svg>Download my CV</a>
       </div>
-      <div class="links">
-        <a href="https://github.com/ib-frida">GitHub</a>
-        <a href="https://www.linkedin.com/in/fridaibarra">LinkedIn</a>
+      <div class="social">
+        <a href="https://github.com/ib-frida"><svg class="i" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/fridaibarra"><svg class="i" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
       </div>
     </div>
     <dl class="facts">
@@ -177,7 +194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <p>Who would a programme miss if it chose households in Mexico with a public six-question score built for market research? I trained new rules on the 2022 national income survey, froze them, and tested each one once on 2024.</p>
         <p>Asking about household size cuts the share of poor people left out to 35.0%. Machine learning on the original questions barely moves it.</p>
         <p>The catch: this is a simulation, and the new rule misses more poor people in homes of one or two (67%, up from 15%). I suggest checking small homes and keeping an appeals route.</p>
-        <div class="actions"><a class="btn" href="https://github.com/ib-frida/Poverty-Targeting-Mexico">See the poverty targeting code</a></div>
+        <div class="actions"><a class="btn" href="https://github.com/ib-frida/Poverty-Targeting-Mexico"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the poverty targeting code</a></div>
       </div>
       <figure class="bars">
         <figcaption>Poor people left out, by scoring rule</figcaption>
@@ -204,7 +221,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
             <p>Tested on countries they had never seen, my models missed by 5.7 points on average, against 6.8 for a simple guess. Built on 92,883 interviews in 91 economies.</p>
             <p class="limit">Useful for a first estimate. It should not replace a survey.</p>
             <p class="tags">Python, machine learning, model validation</p>
-            <a href="https://github.com/ib-frida/Findex-Gender-Gap">See the account ownership code</a>
+            <a href="https://github.com/ib-frida/Findex-Gender-Gap"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the account ownership code</a>
           </div>
         </article>
         <article class="card">
@@ -214,7 +231,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
             <p>My MSc dissertation. Among micro firms using or considering AI, 78.5% report no AI-specific cyber practices. I compared five interval methods by simulation and corrected 30 comparisons for multiple testing.</p>
             <p class="limit">Based on published totals, so it cannot show firm-level links or causes.</p>
             <p class="tags">Python, official statistics, Monte Carlo simulation</p>
-            <a href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities">See the dissertation code</a>
+            <a href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the dissertation code</a>
           </div>
         </article>
         <article class="card">
@@ -224,7 +241,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
             <p>Chiapas reports the least partner violence, yet has the widest gaps in unpaid work and labour force participation.</p>
             <p class="limit">Reported violence is not all violence experienced.</p>
             <p class="tags">Python, survey data, margins of error</p>
-            <a href="https://github.com/ib-frida/Gender-Indices-Compared">See the state comparison code</a>
+            <a href="https://github.com/ib-frida/Gender-Indices-Compared"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the state comparison code</a>
           </div>
         </article>
         <article class="card">
@@ -234,7 +251,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
             <p>I rebuilt UNDP's index for 24 countries. More women in parliament and fewer teen births account for 70% of the average fall since 2000.</p>
             <p class="limit">The split describes the formula, not which policies worked.</p>
             <p class="tags">Python, Shapley decomposition</p>
-            <a href="https://github.com/ib-frida/Gender_Inequality_Project">See the inequality index code</a>
+            <a href="https://github.com/ib-frida/Gender_Inequality_Project"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the inequality index code</a>
           </div>
         </article>
         <article class="card">
@@ -244,7 +261,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
             <p>Chronic malnutrition in Apaneca rose from 7% to 19.7% in two years. A sudden drop in anaemia in 2015 suggests a measurement check.</p>
             <p class="limit">With no comparison group, these are trends, not programme effects.</p>
             <p class="tags">Python, monitoring and evaluation</p>
-            <a href="https://github.com/ib-frida/FUSAL-Case-Study-Analysis">See the malnutrition code</a>
+            <a href="https://github.com/ib-frida/FUSAL-Case-Study-Analysis"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the malnutrition code</a>
           </div>
         </article>
       </div>
@@ -347,10 +364,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <h2>Hiring for data work that matters to people?</h2>
       <p class="lede">I am based in Mexico and available now, for research, data and evaluation roles. I can work remotely or relocate.</p>
       <div class="actions">
-        <a class="btn" href="mailto:ifrida117%2Bwork@gmail.com">Email me about a role</a>
-        <a class="btn alt" href="Frida-Ibarra-CV.pdf" download>Download my CV</a>
+        <a class="btn" href="mailto:ifrida117%2Bwork@gmail.com"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Email me about a role</a>
+        <a class="btn alt" href="Frida-Ibarra-CV.pdf" download><svg class="i" aria-hidden="true"><use href="#download"/></svg>Download my CV</a>
       </div>
       <p class="mail">ifrida117+work@gmail.com</p>
+      <div class="social">
+        <button type="button" id="copy-email"><svg class="i" aria-hidden="true"><use href="#copy"/></svg><span role="status">Copy email</span></button>
+        <a href="https://github.com/ib-frida"><svg class="i" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/fridaibarra"><svg class="i" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+      </div>
     </div>
   </section>
 </main>
@@ -361,5 +383,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <span>Layout adapted from <a href="https://www.figma.com/community/file/1537527986077159068/data-science-portfolio-website">Data Science Portfolio Website</a> by siddhesh m, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </div>
 </footer>
+<script>
+{
+  const label = document.querySelector('#copy-email span');
+  document.querySelector('#copy-email').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText('ifrida117+work@gmail.com');
+      label.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren(document.querySelector('.mail'));
+      label.textContent = 'Email selected';
+    }
+    setTimeout(() => label.textContent = 'Copy email', 2500);
+  };
+  // Mark the section being read in the menu.
+  const links = [...document.querySelectorAll('nav a')];
+  const mark = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const now = end ? links.at(-1) : links.findLast(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight / 3);
+    links.forEach(a => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', mark, {passive: true});
+  mark();
+}
+</script>
 </body>
 </html>
