@@ -263,7 +263,6 @@
         <a class="btn" href="mailto:ifrida117%2Bwork@gmail.com"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Email me about a role</a>
         <a class="btn alt" href="Frida-Ibarra-CV.pdf" download><svg class="i" aria-hidden="true"><use href="#download"/></svg>Download my CV</a>
       </div>
-      <p class="mail">ifrida117+work@gmail.com</p>
       <div class="social">
         <button type="button" id="copy-email"><svg class="i" aria-hidden="true"><use href="#copy"/></svg><span role="status">Copy email</span></button>
         <a href="https://github.com/ib-frida"><svg class="i" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -287,8 +286,9 @@
       await navigator.clipboard.writeText('ifrida117+work@gmail.com');
       label.textContent = 'Copied';
     } catch {
-      getSelection().selectAllChildren(document.querySelector('.mail'));
-      label.textContent = 'Email selected';
+      // Copying is blocked: show the address so it can be typed or selected.
+      label.textContent = 'ifrida117+work@gmail.com';
+      return;
     }
     setTimeout(() => label.textContent = 'Copy email', 2500);
   };
