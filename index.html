@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frida Ibarra, data scientist for social programmes</title>
-<meta name="description" content="Data scientist using survey data, statistics and machine learning to show social programmes who they reach and who they miss. See six projects and get in touch.">
+<meta name="description" content="Data scientist and research analyst using survey data and statistics to show social programmes who they reach and who they miss. Six projects, each with its method and limits.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Frida Ibarra, data scientist for social programmes">
 <meta property="og:description" content="Survey data, statistics and machine learning that show social programmes who they reach and who they miss.">
@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23030213'/%3E%3Cpath d='M8 8h16v4H8zM8 14h13v4H8zM8 20h8v4H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
 <style>
 :root{color-scheme:light;--ink:#030213;--muted:#5b5b6b;--line:#dfdfe6;--soft:#f5f5f8;--blue:#1b68c4;--sky:#7db8ff}
 *{box-sizing:border-box;min-width:0}
@@ -26,7 +26,8 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Instrument Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd{margin:0}
 h1,h2,h3{font-weight:500;line-height:1.12;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.02em}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+h2{font-size:clamp(36px,4.6vw,52px);letter-spacing:-.01em;line-height:1.05}
 h3{font-size:20px;line-height:1.3}
 ul{padding:0;list-style:none}
 a{color:var(--blue);text-underline-offset:3px}
@@ -61,9 +62,10 @@ header .cv{display:inline-flex;align-items:center;gap:8px;min-height:44px;paddin
 header .cv:hover{border-color:var(--blue)}
 
 .hero{text-align:center;padding-block:clamp(56px,9vw,112px) clamp(48px,6vw,72px)}
-h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.035em}
+h1{font-size:clamp(50px,8.4vw,92px);letter-spacing:-.02em;line-height:1}
 .role{font-size:clamp(20px,2.6vw,26px);color:var(--muted);margin-top:14px}
-.hero .lede{font-size:clamp(18px,2vw,20px);margin:24px auto 30px;color:var(--ink)}
+.hero .lede{font-size:clamp(18px,2vw,20px);margin:22px auto 0;color:var(--ink)}
+.place{margin:10px 0 28px;color:var(--muted)}
 .hero .actions{justify-content:center}
 
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-block:32px 56px;gap:28px}
@@ -76,7 +78,8 @@ h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.035em}
 .feature p{color:#d3d3df;margin-top:18px}
 .feature .actions{margin-top:28px}
 .feature .btn{background:#fff;color:var(--ink);border-color:#fff;box-shadow:none}
-.feature .btn:hover{background:var(--sky);border-color:var(--sky)}
+.feature .ghost{background:none;color:#fff;border-color:#8d8d9c}
+.feature .btn:hover{color:var(--ink);background:var(--sky);border-color:var(--sky)}
 .feature a:focus-visible{outline-color:var(--sky)}
 .bars{margin:0}
 .bars figcaption{font-size:18px;font-weight:500;margin-bottom:22px}
@@ -97,9 +100,15 @@ h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.035em}
 .card .limit{color:var(--muted);font-size:15px}
 .card .tags{color:var(--muted);font-size:14px;margin-bottom:12px}
 .card:hover{border-color:var(--blue);box-shadow:0 8px 24px rgb(3 2 19/.1)}
-.card a{display:inline-flex;align-items:center;align-self:start;gap:8px;min-height:44px;margin-top:auto;padding:8px 16px;border:1px solid #8d8d9c;border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
-.card a::after{content:"";position:absolute;inset:0}
-.card:hover a{background:var(--blue);border-color:var(--blue);color:#fff}
+.go{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:auto}
+.card a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #8d8d9c;border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.card .read::after{content:"";position:absolute;inset:0}
+.card .code{position:relative;z-index:1;border-color:transparent}
+.card .code:hover{color:var(--blue);text-decoration:underline}
+.card:hover .read{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;margin-top:48px}
+.next p{font:400 clamp(26px,3vw,32px)/1.15 "Instrument Serif",Georgia,serif}
 
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px)}
 .about p{margin-top:18px;max-width:62ch}
@@ -134,10 +143,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   header .wrap{flex-wrap:wrap;gap:0 20px;padding-block:6px}
   nav{order:1;width:100%;justify-content:space-between;gap:12px;font-size:15px}
   html{scroll-padding-top:104px}
-  .hero{padding-block:44px 36px}
+  section{padding-block:44px}
+  .hero{padding-block:36px 32px}
+  .card>div{padding:18px}
+  .next{margin-top:32px}
   .grid{grid-template-columns:1fr}
   .facts dd{font-size:26px}
   .btn{width:100%}
+  .next{text-align:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{header{position:static}}
@@ -148,6 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <symbol id="github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
   <symbol id="linkedin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm1.5 8.5v10h3.2v-10zM6.1 4.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM9.8 9.5v10H13v-5.2c0-1.4.6-2.2 1.8-2.2 1.100 0 1.600.8 1.600 2.200v5.200h3.200v-6c0-2.700-1.500-4.200-3.600-4.200-1.400 0-2.400.6-3 1.500V9.500z"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><path d="M3 4h18a2 2 0 0 1 2 1.600L12 12.800 1 5.600A2 2 0 0 1 3 4zM1 8l11 7.200L23 8v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="report" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 1h9l6 6v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm1.500 10v2h10v-2zm0 5v2h10v-2zM14 3v5h5z"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M10.500 3h3v9.200l3.400-3.400 2.100 2.100-7 7-7-7 2.100-2.100 3.400 3.400zM3 19h18v3H3z"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm.5 2.500v10h10v-10zM2 7h3v12h12v3H4a2 2 0 0 1-2-2z"/></symbol>
 </svg>
@@ -168,8 +182,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <div class="wrap">
     <div class="hero">
       <h1>Hi, I'm Frida Ibarra</h1>
-      <p class="role">Data scientist for social programmes</p>
+      <p class="role">Data scientist and research analyst for social programmes</p>
       <p class="lede">I use survey data, statistics and machine learning to show programmes who they reach and who they miss.</p>
+      <p class="place">Based in Mexico</p>
       <div class="actions">
         <a class="btn" href="mailto:ifrida117%2Bwork@gmail.com"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Email me about a role</a>
         <a class="btn alt" href="Frida-Ibarra-CV.pdf" download><svg class="i" aria-hidden="true"><use href="#download"/></svg>Download my CV</a>
@@ -194,7 +209,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <p>Who would a programme miss if it chose households in Mexico with a public six-question score built for market research? I trained new rules on the 2022 national income survey, froze them, and tested each one once on 2024.</p>
         <p>Asking about household size cuts the share of poor people left out to 35.0%. Machine learning on the original questions barely moves it.</p>
         <p>The catch: this is a simulation, and the new rule misses more poor people in homes of one or two (67%, up from 15%). I suggest checking small homes and keeping an appeals route.</p>
-        <div class="actions"><a class="btn" href="https://github.com/ib-frida/Poverty-Targeting-Mexico"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the poverty targeting code</a></div>
+        <div class="actions"><a class="btn" href="https://github.com/ib-frida/Poverty-Targeting-Mexico/blob/main/Report.md"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the poverty report</a>
+          <a class="btn ghost" href="https://github.com/ib-frida/Poverty-Targeting-Mexico"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the code</a></div>
       </div>
       <figure class="bars">
         <figcaption>Poor people left out, by scoring rule</figcaption>
@@ -212,26 +228,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <section class="soft">
     <div class="wrap">
       <h2>More projects</h2>
-      <p class="lede">Each one states its question, method and limits, with the code on GitHub.</p>
+      <p class="lede">Each one states its question, method and limits.</p>
       <div class="grid">
         <article class="card">
           <img src="img/2_findex_gender_gap.webp" width="960" height="540" loading="lazy" alt="Scatter plot of predicted against real gender gaps in account ownership for 91 economies. The models understate the largest gaps, such as Algeria's.">
           <div>
             <h3>Can other countries' data predict the gender gap in account ownership?</h3>
-            <p>Tested on countries they had never seen, my models missed by 5.7 points on average, against 6.8 for a simple guess. Built on 92,883 interviews in 91 economies.</p>
+            <p>Tested on countries they had never seen, my models missed by 5.7 points on average, against 6.8 for a simple guess. Data: 92,883 interviews in 91 economies.</p>
             <p class="limit">Useful for a first estimate. It should not replace a survey.</p>
             <p class="tags">Python, machine learning, model validation</p>
-            <a href="https://github.com/ib-frida/Findex-Gender-Gap"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the account ownership code</a>
+            <div class="go"><a class="read" href="https://github.com/ib-frida/Findex-Gender-Gap/blob/main/Report.md" aria-label="Read the report: account ownership"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the report</a><a class="code" href="https://github.com/ib-frida/Findex-Gender-Gap" aria-label="See the account ownership code"><svg class="i" aria-hidden="true"><use href="#github"/></svg>Code</a></div>
           </div>
         </article>
         <article class="card">
           <img src="img/3_uk_sme_ai_cyber.webp" width="960" height="540" loading="lazy" alt="Bar chart of UK firms using or considering AI that report no AI-specific cyber practices: micro 78.5%, small 72.7%, medium 54.4%, large 34.3%.">
           <div>
             <h3>How UK small firms combine AI and cyber security</h3>
-            <p>My MSc dissertation. Among micro firms using or considering AI, 78.5% report no AI-specific cyber practices. I compared five interval methods by simulation and corrected 30 comparisons for multiple testing.</p>
+            <p>My MSc dissertation. Among micro firms using or considering AI, 78.5% report no AI-specific cyber practices. I chose the interval method by simulation and corrected for multiple testing.</p>
             <p class="limit">Based on published totals, so it cannot show firm-level links or causes.</p>
             <p class="tags">Python, official statistics, Monte Carlo simulation</p>
-            <a href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the dissertation code</a>
+            <div class="go"><a class="read" href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities#readme" aria-label="Read the summary: MSc dissertation"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the summary</a><a class="code" href="https://github.com/ib-frida/uk-sme-ai-cyber-capabilities" aria-label="See the dissertation code"><svg class="i" aria-hidden="true"><use href="#github"/></svg>Code</a></div>
           </div>
         </article>
         <article class="card">
@@ -241,7 +257,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
             <p>Chiapas reports the least partner violence, yet has the widest gaps in unpaid work and labour force participation.</p>
             <p class="limit">Reported violence is not all violence experienced.</p>
             <p class="tags">Python, survey data, margins of error</p>
-            <a href="https://github.com/ib-frida/Gender-Indices-Compared"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the state comparison code</a>
+            <div class="go"><a class="read" href="https://github.com/ib-frida/Gender-Indices-Compared/blob/main/Report.md" aria-label="Read the report: Mexican states"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the report</a><a class="code" href="https://github.com/ib-frida/Gender-Indices-Compared" aria-label="See the state comparison code"><svg class="i" aria-hidden="true"><use href="#github"/></svg>Code</a></div>
           </div>
         </article>
         <article class="card">
@@ -251,19 +267,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
             <p>I rebuilt UNDP's index for 24 countries. More women in parliament and fewer teen births account for 70% of the average fall since 2000.</p>
             <p class="limit">The split describes the formula, not which policies worked.</p>
             <p class="tags">Python, Shapley decomposition</p>
-            <a href="https://github.com/ib-frida/Gender_Inequality_Project"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the inequality index code</a>
+            <div class="go"><a class="read" href="https://github.com/ib-frida/Gender_Inequality_Project/blob/main/Report.md" aria-label="Read the report: gender inequality"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the report</a><a class="code" href="https://github.com/ib-frida/Gender_Inequality_Project" aria-label="See the inequality index code"><svg class="i" aria-hidden="true"><use href="#github"/></svg>Code</a></div>
           </div>
         </article>
         <article class="card">
           <img src="img/6_fusal_el_salvador.webp" width="960" height="540" loading="lazy" alt="Line chart of chronic malnutrition in six communities, 2014 to 2017. Apaneca rises from 7% in 2015 to 19.7% in 2017.">
           <div>
             <h3>Child malnutrition in six communities of El Salvador</h3>
-            <p>Chronic malnutrition in Apaneca rose from 7% to 19.7% in two years. A sudden drop in anaemia in 2015 suggests a measurement check.</p>
+            <p>Chronic malnutrition in Apaneca rose from 7% to 19.7% in two years.</p>
             <p class="limit">With no comparison group, these are trends, not programme effects.</p>
             <p class="tags">Python, monitoring and evaluation</p>
-            <a href="https://github.com/ib-frida/FUSAL-Case-Study-Analysis"><svg class="i" aria-hidden="true"><use href="#github"/></svg>See the malnutrition code</a>
+            <div class="go"><a class="read" href="https://github.com/ib-frida/FUSAL-Case-Study-Analysis/blob/main/Report.md" aria-label="Read the report: malnutrition"><svg class="i" aria-hidden="true"><use href="#report"/></svg>Read the report</a><a class="code" href="https://github.com/ib-frida/FUSAL-Case-Study-Analysis" aria-label="See the malnutrition code"><svg class="i" aria-hidden="true"><use href="#github"/></svg>Code</a></div>
           </div>
         </article>
+      </div>
+      <div class="next">
+        <p>Need this kind of analysis on your team?</p>
+        <a class="btn" href="mailto:ifrida117%2Bwork@gmail.com"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>Email me about a role</a>
       </div>
     </div>
   </section>
@@ -274,8 +294,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <h2>About me</h2>
         <p>I am a data scientist working on social programmes, gender and education. I hold an MSc in Data Science and its Applications from the University of Essex, awarded with Merit.</p>
         <p>Before that I worked inside the programmes I now analyse. I coordinated admissions for 4,000+ women across 11 Latin American countries, and taught coding and STEM skills to 500+ girls in Chiapas.</p>
-        <p>I write for people who have to decide something: policy briefs, reports, and an article in Global Voices that was translated into ten languages.</p>
-        <p>I work in Spanish (native), English (C1), Portuguese and French.</p>
+        <p>I write policy briefs and reports for people who have to decide something. I work in Spanish (native), English (C1), Portuguese and French.</p>
       </div>
       <ul class="skills">
         <li><h3>Statistics</h3><p class="muted">Survey analysis, interval estimation, hypothesis testing, multiple-comparison control, simulation, regression models</p></li>
