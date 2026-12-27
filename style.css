@@ -133,6 +133,8 @@ header .cv:hover{border-color:var(--primary)}
 .jobs{margin-top:36px}
 .job span{display:block}
 .job div p+p{margin-top:8px;max-width:72ch}
+.job ul{margin:8px 0 0;padding-left:1.2em;list-style:disc;max-width:72ch}
+.job li+li{margin-top:4px}
 
 .contact{text-align:center}
 .contact .lede{margin:14px auto 28px}
