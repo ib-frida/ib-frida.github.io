@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub | Frida Ibarra</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fridaibarra.me/github">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<noscript><meta http-equiv="refresh" content="0;url=https://github.com/ib-frida"></noscript>
+</head>
+<body>
+<main class="article">
+  <p>Taking you to <a id="to" href="https://github.com/ib-frida">Frida Ibarra on GitHub</a>.</p>
+</main>
+<!-- Short link: counts the visit, then forwards. Forwards anyway if the counter is blocked or slow. -->
+<script>
+function forward() {
+  if (document.visibilityState === 'hidden') {
+    document.addEventListener('visibilitychange', forward, {once: true});
+    return;
+  }
+  location.replace(document.getElementById('to').href);
+}
+setTimeout(forward, 1500);
+</script>
+<script data-goatcounter="https://ib-frida.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="forward()" onerror="forward()"></script>
+</body>
+</html>
