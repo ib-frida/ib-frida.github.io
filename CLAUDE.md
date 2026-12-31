@@ -11,6 +11,9 @@ Live at https://fridaibarra.me through GitHub Pages. Plain HTML and CSS, nothing
 - The master is the source of truth. Every number, title and date here must match it.
 - Keep the file name, because other places link to it. Body text is at least 10 pt.
 
+## Design
+- Always keep the current design in `style.css`: the soft white or dark background, one blue, Montserrat and IBM Plex Sans, and the same cards, rows and buttons. Frida likes it. Change the content, not the look, unless Frida asks for a new one.
+
 ## Content
 - The dissertation stays first and largest. The other projects follow.
 - Each analysis states its question, method and limits.
