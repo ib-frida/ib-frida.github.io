@@ -100,6 +100,12 @@ header .cv:hover{border-color:var(--primary)}
 .plot .axis{stroke:var(--control);fill:none}
 .plot .label{fill:var(--fg);font-weight:600}
 .card p,.row p{margin-top:10px}
+.card img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+.card figcaption{font-size:15px;font-weight:600;margin-bottom:14px}
+.card .kicker,.row .kicker{margin:0 0 6px;color:var(--primary);font-size:15px;font-weight:600}
+.steps{margin:0;padding-left:1.4em}
+.steps li{padding-block:7px}
+.steps b{font-weight:600}
 .limit{color:var(--muted-fg);font-size:15px}
 .tags{color:var(--muted-fg);font-size:14px}
 .card .tags{margin-bottom:16px}
