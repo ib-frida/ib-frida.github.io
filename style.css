@@ -100,6 +100,12 @@ header .cv:hover{border-color:var(--primary)}
 .plot .axis{stroke:var(--control);fill:none}
 .plot .label{fill:var(--fg);font-weight:600}
 .card p,.row p{margin-top:10px}
+.card img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+.card figcaption{font-size:15px;font-weight:600;margin-bottom:14px}
+.card .kicker,.row .kicker{margin:0 0 6px;color:var(--primary);font-size:15px;font-weight:600}
+.steps{margin:0;padding-left:1.4em}
+.steps li{padding-block:7px}
+.steps b{font-weight:600}
 .limit{color:var(--muted-fg);font-size:15px}
 .tags{color:var(--muted-fg);font-size:14px}
 .card .tags{margin-bottom:16px}
@@ -117,6 +123,7 @@ header .cv:hover{border-color:var(--primary)}
 .row p{margin-top:6px;max-width:70ch}
 
 .wip{padding-block:20px;border-block:1px solid var(--border);color:var(--muted-fg)}
+.wip+.wip{border-top:0}
 .wip b{margin-right:10px;color:var(--fg);font-weight:600}
 .next{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;margin-top:48px}
 .next p{font:600 clamp(22px,2.4vw,28px)/1.25 var(--font-display);letter-spacing:-.01em}
