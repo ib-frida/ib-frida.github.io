@@ -17,7 +17,8 @@ Live at https://fridaibarra.me through GitHub Pages. Plain HTML and CSS, nothing
 ## Content
 - The dissertation stays first and largest. The other projects follow.
 - Each analysis states its question, method and limits.
-- The note under "More projects" names the projects built with AI assistance. Keep it accurate when a project is added.
+- The note under "Tools I made" names the projects built with AI assistance. Keep it accurate when a project is added.
+- Show only projects Frida chose and can defend. Analyses done entirely by an AI do not go on this site.
 - Do not bring back these Equal Measures 2030 claims, which have no source: policy briefs, 100+ indicators across eight countries, work with UN agencies.
 - British spelling, plain words, short sentences.
 
